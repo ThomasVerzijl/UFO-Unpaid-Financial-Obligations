@@ -1,6 +1,10 @@
 # UFO-Unpaid-Financial-Obligations
 A retro game for my school project
 
+### Run locally
+
+Install dependencies with `npm install`, then start the development server with `npm run dev`. Run `npm run typecheck` to check the TypeScript files or `npm run build` to type-check and create a production build.
+
 
 You are an alien who is in infinite debt because he blew up a planet. He has to pay an exponentially growing amount of cash to his angry debt collector. If he fails he will get obliterated by a giant laser.
 
