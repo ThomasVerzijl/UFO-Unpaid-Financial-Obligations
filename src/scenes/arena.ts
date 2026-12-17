@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { Player } from "../objects/player";
 import { HealthBar } from "../objects/healthbar";
+
 export class ArenaScene extends Phaser.Scene {
   private player!: Player;
   private healthBar!: HealthBar;
@@ -24,6 +25,7 @@ export class ArenaScene extends Phaser.Scene {
   preload() {
     this.load.image("marsTile", "/pixels/marstile.png");
     this.load.image("player", "/pixels/player.png");
+    this.load.image("projectile", "/pixels/bullet.png");
   }
   create() {
     const keyboard = this.input.keyboard!;
@@ -46,7 +48,7 @@ export class ArenaScene extends Phaser.Scene {
       .rectangle(100, 100, 100, 100, 0x00ff00)
       .setAlpha(0.4);
     this.damageZone = this.add
-      .rectangle(500, 500, 100, 100, 0xff0000)
+      .rectangle(500, 100, 100, 100, 0xff0000)
       .setAlpha(0.4);
 
     //player
@@ -66,6 +68,7 @@ export class ArenaScene extends Phaser.Scene {
       Number(this.wasd.up.isDown || this.arrows.up.isDown);
 
     this.player.move(horizontal, vertical);
+    this.player.shoot();
 
     const playerBounds = this.player.getBounds();
     const elapsedSeconds = delta / 1000;

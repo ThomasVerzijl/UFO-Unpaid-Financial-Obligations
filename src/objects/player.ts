@@ -1,6 +1,10 @@
 import Phaser from "phaser";
+import { ProjectileSpawner } from "./projectileSpawner";
+import type { Projectile } from "./projectile";
 
 export class Player extends Phaser.Physics.Arcade.Sprite {
+  public readonly projectileSpawner: ProjectileSpawner;
+
   stats = {
     speed: 500,
     damage: 10,
@@ -13,12 +17,22 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
 
     scene.add.existing(this);
     scene.physics.add.existing(this);
-    this.body.setCollideWorldBounds(true);
+    this.setCollideWorldBounds(true);
+    this.projectileSpawner = new ProjectileSpawner(scene);
+  }
+  shoot(angleRad = this.projectileSpawner.stats.angle): Projectile | null {
+    return this.projectileSpawner.fire(this.x, this.y, angleRad, {
+      damage: this.stats.damage,
+    });
   }
   move(horizontal: number, vertical: number): void {
+    if (horizontal !== 0 || vertical !== 0) {
+      this.projectileSpawner.stats.angle = Math.atan2(vertical, horizontal);
+    }
+
     const length = Math.hypot(horizontal, vertical) || 1;
 
-    this.body.setVelocity(
+    this.setVelocity(
       (horizontal / length) * this.stats.speed,
       (vertical / length) * this.stats.speed,
     );
