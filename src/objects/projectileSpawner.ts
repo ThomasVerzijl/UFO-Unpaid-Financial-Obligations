@@ -3,7 +3,7 @@ import { Projectile, type ProjectileStats } from "./projectile";
 
 export class ProjectileSpawner {
   public stats = {
-    fireRate: 100,
+    fireRate: 500,
     angle: 0,
   };
 

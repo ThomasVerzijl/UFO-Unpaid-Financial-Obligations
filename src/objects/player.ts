@@ -14,10 +14,12 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
   constructor(scene: Phaser.Scene, x: number, y: number) {
     super(scene, x, y, "player");
     this.setScale(6);
+    1;
 
     scene.add.existing(this);
     scene.physics.add.existing(this);
     this.setCollideWorldBounds(true);
+    this.setPushable(false);
     this.projectileSpawner = new ProjectileSpawner(scene);
   }
   shoot(angleRad = this.projectileSpawner.stats.angle): Projectile | null {
